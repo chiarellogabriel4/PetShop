@@ -512,11 +512,17 @@ function renderCatalogProducts(filter = 'todos', pet = 'todos') {
     ? petProducts
     : petProducts.filter(product => product.category === filter);
 
+  const productArtClass = product => {
+    const key = product.image.split('/').pop().split('.')[0];
+    const artMap = { racao: 'kibble', cama: 'bed', casinha: 'house', 'pote-racao': 'bowl', coleira: 'collar', suplemento: 'supplement', brinquedo: 'toy', 'kit-higiene': 'hygiene' };
+    return artMap[key] || 'kibble';
+  };
+
   productGrid.innerHTML = filteredProducts.map((product, index) => `
     <article class="product-card" style="animation-delay:${index * 60}ms;">
       <div class="product-image">
         <span class="product-badge">${product.badge}</span>
-        <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+        <span class="product-art-frame product-art-${productArtClass(product)}" role="img" aria-label="${product.name}"></span>
       </div>
       <div class="product-body">
         <h3>${product.name}</h3>

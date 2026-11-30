@@ -194,14 +194,20 @@
       .promo-ad--food { background: linear-gradient(135deg, #fff5dc, #fff); }
       .promo-ad--toy { background: linear-gradient(135deg, #eaf5ff, #fff); }
       .promo-ad--hygiene { background: linear-gradient(135deg, #eef8f3, #fff); }
-      .promo-ad img {
+      .promo-art {
         flex: 0 0 88px;
         width: 88px;
         height: 88px;
         border-radius: 16px;
-        background: rgba(255,255,255,.68);
-        object-fit: contain;
+        background-image: url('assets/store-products-v2.png');
+        background-repeat: no-repeat;
+        background-size: 400% 200%;
+        background-color: #fff;
       }
+      .promo-art-bed { background-position: 33.333% 0; }
+      .promo-art-food { background-position: 0 0; }
+      .promo-art-toy { background-position: 66.666% 100%; }
+      .promo-art-hygiene { background-position: 100% 100%; }
       .promo-copy { display: grid; gap: 3px; }
       .promo-type {
         color: var(--purple);
@@ -668,7 +674,7 @@
         .promo-ad { min-width: 0; }
       }
     </style>
-    <link rel="stylesheet" href="visual.css" />
+    <link rel="stylesheet" href="visual.css?v=products-v3" />
   </head>
   <body>
     <div class="topbar">
@@ -751,7 +757,7 @@
             <div class="promo-track">
               <div class="promo-group">
                 <a class="promo-ad promo-ad--bed" href="#catalogo">
-                  <img src="assets/cama.svg" alt="" />
+                  <span class="promo-art promo-art-bed" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Conforto</span>
                     <strong class="promo-name">Cama Comfort</strong>
@@ -760,7 +766,7 @@
                   </span>
                 </a>
                 <a class="promo-ad promo-ad--food" href="#catalogo">
-                  <img src="assets/racao.svg" alt="" />
+                  <span class="promo-art promo-art-food" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Nutrição</span>
                     <strong class="promo-name">Ração</strong>
@@ -769,7 +775,7 @@
                   </span>
                 </a>
                 <a class="promo-ad promo-ad--toy" href="#catalogo">
-                  <img src="assets/brinquedo.svg" alt="" />
+                  <span class="promo-art promo-art-toy" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Diversão</span>
                     <strong class="promo-name">Brinquedo Interativo</strong>
@@ -778,7 +784,7 @@
                   </span>
                 </a>
                 <a class="promo-ad promo-ad--hygiene" href="#catalogo">
-                  <img src="assets/kit-higiene.svg" alt="" />
+                  <span class="promo-art promo-art-hygiene" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Cuidados diários</span>
                     <strong class="promo-name">Kit de Higiene</strong>
@@ -789,7 +795,7 @@
               </div>
               <div class="promo-group" aria-hidden="true">
                 <div class="promo-ad promo-ad--bed">
-                  <img src="assets/cama.svg" alt="" />
+                  <span class="promo-art promo-art-bed" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Conforto</span>
                     <strong class="promo-name">Cama Comfort</strong>
@@ -798,7 +804,7 @@
                   </span>
                 </div>
                 <div class="promo-ad promo-ad--food">
-                  <img src="assets/racao.svg" alt="" />
+                  <span class="promo-art promo-art-food" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Nutrição</span>
                     <strong class="promo-name">Ração</strong>
@@ -807,7 +813,7 @@
                   </span>
                 </div>
                 <div class="promo-ad promo-ad--toy">
-                  <img src="assets/brinquedo.svg" alt="" />
+                  <span class="promo-art promo-art-toy" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Diversão</span>
                     <strong class="promo-name">Brinquedo Interativo</strong>
@@ -816,7 +822,7 @@
                   </span>
                 </div>
                 <div class="promo-ad promo-ad--hygiene">
-                  <img src="assets/kit-higiene.svg" alt="" />
+                  <span class="promo-art promo-art-hygiene" aria-hidden="true"></span>
                   <span class="promo-copy">
                     <span class="promo-type">Cuidados diários</span>
                     <strong class="promo-name">Kit de Higiene</strong>
@@ -959,6 +965,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="api.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=products-v3"></script>
   </body>
 </html>
