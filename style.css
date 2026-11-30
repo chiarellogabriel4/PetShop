@@ -642,25 +642,38 @@ footer { background: #1a1235; color: rgba(255,255,255,.8); padding: 66px 0 28px;
   width: 102px;
   height: 88px;
   transform: translateY(-50%);
-  background-image: url('assets/department-animals-v2.png');
-  background-repeat: no-repeat;
-  background-size: 300% 200%;
   border-radius: 12px;
   opacity: 1;
   filter: none;
-  animation: none;
+  background: none;
   transition: transform 320ms cubic-bezier(.22, 1, .36, 1), filter 320ms ease;
+}
+.department-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url('assets/department-animals-v2.png');
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  background-position: var(--art-position);
+  animation: department-float 5.8s ease-in-out infinite;
+  will-change: transform;
 }
 .departments-card:hover .department-art {
   transform: translateY(-50%) scale(1.08);
   filter: saturate(1.12) contrast(1.04);
 }
-.department-art-dog { background-position: 0 0; }
-.department-art-cat { background-position: 50% 0; }
-.department-art-bird { background-position: 100% 0; }
-.department-art-fish { background-position: 0 100%; }
-.department-art-rabbit { background-position: 50% 100%; }
-.department-art-plant { background-position: 100% 100%; }
+@keyframes department-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+.department-art-dog { --art-position: 0 0; }
+.department-art-cat { --art-position: 50% 0; }
+.department-art-bird { --art-position: 100% 0; }
+.department-art-fish { --art-position: 0 100%; }
+.department-art-rabbit { --art-position: 50% 100%; }
+.department-art-plant { --art-position: 100% 100%; }
 @media (max-width: 760px) {
   .departments-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .departments-card { min-height: 116px; padding: 16px 72px 16px 14px; }
@@ -669,5 +682,5 @@ footer { background: #1a1235; color: rgba(255,255,255,.8); padding: 66px 0 28px;
   .departments-card strong { font-size: .92rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .departments-card, .department-art { animation: none; transition: none; }
+  .departments-card, .department-art, .department-art::before { animation: none; transition: none; }
 }
