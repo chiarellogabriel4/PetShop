@@ -513,6 +513,12 @@ function renderCatalogProducts(filter = 'todos', pet = 'todos') {
     : petProducts.filter(product => product.category === filter);
 
   const productArtClass = product => {
+    if (product.name === 'Alimento para Peixes') return 'fish-food';
+    if (product.name === 'Aquário Starter') return 'aquarium';
+    if (product.name === 'Ração para Pássaros') return 'bird-food';
+    if (product.name === 'Viveiro Essencial') return 'aviary';
+    if (product.name === 'Alimento para Pequenos Pets') return 'small-pet-food';
+    if (product.name === 'Toca Conforto') return 'small-pet-hideout';
     const key = product.image.split('/').pop().split('.')[0];
     const artMap = { racao: 'kibble', cama: 'bed', casinha: 'house', 'pote-racao': 'bowl', coleira: 'collar', suplemento: 'supplement', brinquedo: 'toy', 'kit-higiene': 'hygiene' };
     return artMap[key] || 'kibble';

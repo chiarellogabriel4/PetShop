@@ -447,6 +447,28 @@ body {
 #productGrid .product-art-supplement { --product-art-position: 33.333% 100%; }
 #productGrid .product-art-toy { --product-art-position: 66.666% 100%; }
 #productGrid .product-art-hygiene { --product-art-position: 100% 100%; }
+#productGrid .product-art-fish-food,
+#productGrid .product-art-aquarium,
+#productGrid .product-art-bird-food,
+#productGrid .product-art-aviary,
+#productGrid .product-art-small-pet-food,
+#productGrid .product-art-small-pet-hideout {
+  background-image: url('assets/aquatic-products-v2.png');
+  background-size: 200% 100%;
+}
+#productGrid .product-art-fish-food { background-position: 0 0; }
+#productGrid .product-art-aquarium { background-position: 100% 0; }
+#productGrid .product-art-bird-food,
+#productGrid .product-art-aviary,
+#productGrid .product-art-small-pet-food,
+#productGrid .product-art-small-pet-hideout {
+  background-image: url('assets/bird-smallpets-v2.png');
+  background-size: 200% 200%;
+}
+#productGrid .product-art-bird-food { background-position: 0 0; }
+#productGrid .product-art-aviary { background-position: 100% 0; }
+#productGrid .product-art-small-pet-food { background-position: 0 100%; }
+#productGrid .product-art-small-pet-hideout { background-position: 100% 100%; }
 @keyframes product-art-float {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -3px, 0); }
@@ -1679,5 +1701,108 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   #productGrid .product-card {
     animation: hero-copy-enter var(--motion-enter) var(--motion-ease) backwards;
+  }
+}
+
+/* Loja: cards mais claros, compactos e orientados à compra. */
+#productGrid .product-card {
+  overflow: hidden;
+  border: 1px solid rgba(47, 25, 128, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(39, 20, 95, 0.08);
+}
+
+#productGrid .product-image {
+  height: 188px;
+  flex-basis: 188px;
+  background: linear-gradient(145deg, #fff8f2 0%, #f3efff 100%);
+}
+
+#productGrid .product-image::before {
+  width: 132px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 10px 30px rgba(48, 29, 112, 0.06);
+}
+
+#productGrid .product-badge {
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 6px 10px;
+  color: #32178f;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(50, 23, 143, 0.08);
+  box-shadow: 0 5px 12px rgba(39, 20, 95, 0.08);
+  letter-spacing: 0.01em;
+}
+
+#productGrid .product-body {
+  gap: 0;
+  padding: 18px 18px 20px;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+}
+
+#productGrid .product-body h3 {
+  margin: 0;
+  color: #24135e;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+#productGrid .product-body p {
+  display: -webkit-box;
+  min-height: 43px;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: #6c6780;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+#productGrid .product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+#productGrid .product-meta .price {
+  color: #32178f;
+  font-size: 1.24rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#productGrid .product-meta .btn {
+  width: auto;
+  min-height: 42px;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#productGrid .product-card:hover {
+  border-color: rgba(50, 23, 143, 0.22);
+  box-shadow: 0 16px 34px rgba(39, 20, 95, 0.14);
+}
+
+@media (max-width: 560px) {
+  #productGrid .product-meta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #productGrid .product-meta .btn {
+    width: 100%;
   }
 }
