@@ -518,7 +518,7 @@ footer { background: #1a1235; color: rgba(255,255,255,.8); padding: 66px 0 28px;
 .service-promise { padding: 0 0 18px; }
 .promise-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
 .promise-item { display: flex; align-items: center; gap: 11px; padding: 15px 16px; background: rgba(255,255,255,.82); border: 1px solid rgba(53,20,155,.08); border-radius: 16px; box-shadow: 0 8px 20px rgba(53,20,155,.06); }
-.promise-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--orange-soft); color: var(--orange); font-size: 1.2rem; font-weight: 900; }
+.promise-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--orange-soft); color: var(--orange); font-family: "Segoe UI Symbol", Arial, sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1; text-align: center; }
 .promise-item strong, .promise-item small { display: block; }
 .promise-item strong { color: var(--purple-dark); font-size: .86rem; }
 .promise-item small { color: rgba(51,51,51,.62); font-size: .72rem; margin-top: 2px; }
