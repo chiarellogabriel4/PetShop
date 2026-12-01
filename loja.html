@@ -704,7 +704,7 @@
       </div>
     </header>
 
-    <button class="cart-toggle" id="cartToggle" type="button">
+    <button class="cart-toggle" id="cartToggle" type="button" aria-label="Abrir carrinho" aria-controls="cartDrawer" aria-expanded="false">
       🛒 <span>Carrinho</span>
       <span class="cart-count" id="cartCount">0</span>
     </button>
@@ -714,11 +714,13 @@
     <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras">
       <div class="cart-header">
         <h3>Carrinho</h3>
-        <button class="close-cart" id="closeCart" type="button">✕</button>
+        <button class="close-cart" id="closeCart" type="button" aria-label="Fechar carrinho">✕</button>
       </div>
       <div class="cart-body">
         <div class="cart-empty" id="cartEmpty">
-          Seu carrinho está vazio. Adicione um produto para começar.
+          <strong>Seu carrinho está vazio</strong>
+          <span>Adicione um produto para começar sua compra.</span>
+          <a class="btn btn-soft" href="#catalogo">Continuar comprando</a>
         </div>
         <ul class="cart-items" id="cartItems"></ul>
       </div>
@@ -728,7 +730,8 @@
           <strong id="cartTotal">R$ 0,00</strong>
         </div>
         <div class="cart-actions">
-          <button class="btn btn-primary" type="button">Finalizar compra</button>
+          <button class="btn btn-soft" id="clearCartButton" type="button">Limpar carrinho</button>
+          <button class="btn btn-primary" id="checkoutButton" type="button">Finalizar pelo WhatsApp</button>
         </div>
       </div>
     </aside>

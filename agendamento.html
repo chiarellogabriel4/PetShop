@@ -62,6 +62,11 @@
         <div class="booking-grid">
           <div class="booking-card">
             <form class="booking-form" id="bookingForm">
+              <div class="booking-form-intro field full">
+                <span class="eyebrow">Reserve seu horário</span>
+                <h2>Conte como podemos ajudar</h2>
+                <p>Preencha os dados abaixo e nossa equipe confirma o atendimento para você.</p>
+              </div>
               <div class="field">
                 <label for="service">Serviço</label>
                 <select id="service" name="service" required>
@@ -107,6 +112,14 @@
                 <button class="btn btn-primary" type="submit">Confirmar agendamento</button>
               </div>
             </form>
+            <div class="booking-success" id="bookingSuccess" role="status" aria-live="polite" hidden>
+              <span class="booking-success-icon" aria-hidden="true">✓</span>
+              <div>
+                <h2>Pedido recebido!</h2>
+                <p id="bookingSuccessText">Sua solicitação foi enviada para a equipe.</p>
+                <a class="btn btn-soft" href="dashboard-cliente.html">Ver minha conta</a>
+              </div>
+            </div>
           </div>
 
           <aside class="booking-summary">
@@ -122,7 +135,10 @@
               <li><span>Horário</span><strong id="summaryTime">-</strong></li>
               <li><span>Valor estimado</span><strong id="summaryPrice">R$ 0,00</strong></li>
             </ul>
-            <p class="booking-note">O valor final pode variar conforme o atendimento.</p>
+            <p class="booking-note">O valor final pode variar conforme o atendimento. Nossa equipe confirma os detalhes depois do envio.</p>
+            <a class="booking-help-link" href="https://wa.me/5517991190513" target="_blank" rel="noopener noreferrer">
+              Precisa de ajuda? Fale pelo WhatsApp
+            </a>
           </aside>
         </div>
       </div>

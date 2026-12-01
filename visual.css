@@ -389,6 +389,72 @@ body {
   font-size: 0.88rem;
 }
 
+.booking-help-link {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 12px;
+  color: #fff;
+  font-size: .86rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.booking-help-link:hover {
+  border-color: rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .12);
+  transform: translateY(-1px);
+}
+
+.booking-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid rgba(47, 191, 113, .24);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #effcf5, #f8fffb);
+}
+
+.booking-success[hidden] {
+  display: none;
+}
+
+.booking-success-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #2fbf71;
+  color: #fff;
+  font-weight: 900;
+}
+
+.booking-success h2 {
+  margin: 0 0 5px;
+  color: #176b42;
+  font-size: 1.05rem;
+}
+
+.booking-success p {
+  margin: 0 0 13px;
+  color: rgba(23, 74, 49, .78);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.booking-success .btn {
+  min-height: 38px;
+  padding: .55rem .8rem;
+  border-color: rgba(23, 107, 66, .18);
+  color: #176b42;
+}
+
 #loja .shop-grid {
   align-items: stretch;
 }
@@ -1593,6 +1659,23 @@ main[id] {
   }
 }
 
+.booking-form-intro {
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.booking-form-intro h2 {
+  margin: 0;
+  color: var(--purple-dark);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+
+.booking-form-intro p {
+  margin: 0;
+  color: rgba(41, 37, 56, .68);
+  font-size: .94rem;
+}
+
 /* Shared finishing: quieter surfaces and responsive, purposeful motion. */
 :root {
   --motion-ease: cubic-bezier(.2, .65, .3, 1);
@@ -1638,6 +1721,31 @@ p { text-wrap: pretty; }
   transition: transform 280ms var(--motion-ease), visibility 280ms;
 }
 .cart-drawer.open { transform: translateX(0); visibility: visible; }
+
+.cart-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  line-height: 1.5;
+}
+
+.cart-empty strong {
+  color: var(--purple-dark);
+  font-size: 1.05rem;
+}
+
+.cart-empty span {
+  color: rgba(41, 37, 56, .68);
+}
+
+.cart-empty .btn {
+  margin-top: 6px;
+}
+
+.cart-actions #clearCartButton {
+  border-color: rgba(56, 32, 143, .12);
+  color: var(--purple-dark);
+}
 .toast { transition: opacity 200ms ease, transform 200ms var(--motion-ease), visibility 200ms; }
 @media (min-width: 761px) and (max-width: 1100px) {
   .header-inner > .nav.is-open {

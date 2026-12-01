@@ -15,6 +15,8 @@ const summaryDate = document.getElementById('summaryDate');
 const summaryTime = document.getElementById('summaryTime');
 const summaryPrice = document.getElementById('summaryPrice');
 const bookingSummary = document.querySelector('.booking-summary');
+const bookingSuccess = document.getElementById('bookingSuccess');
+const bookingSuccessText = document.getElementById('bookingSuccessText');
 const toast = document.getElementById('toast');
 const serviceCards = document.querySelectorAll('.service-card');
 const addToCartButtons = document.querySelectorAll('.add-to-cart');
@@ -37,6 +39,8 @@ const cartToggle = document.getElementById('cartToggle');
 const cartOverlay = document.getElementById('cartOverlay');
 const cartDrawer = document.getElementById('cartDrawer');
 const closeCartBtn = document.getElementById('closeCart');
+const clearCartButton = document.getElementById('clearCartButton');
+const checkoutButton = document.getElementById('checkoutButton');
 const cartItemsList = document.getElementById('cartItems');
 const cartEmpty = document.getElementById('cartEmpty');
 const cartTotal = document.getElementById('cartTotal');
@@ -348,6 +352,7 @@ function openCart() {
   if (cartOverlay) {
     cartOverlay.classList.add('visible');
   }
+  cartToggle?.setAttribute('aria-expanded', 'true');
 }
 
 function closeCart() {
@@ -358,6 +363,7 @@ function closeCart() {
   if (cartOverlay) {
     cartOverlay.classList.remove('visible');
   }
+  cartToggle?.setAttribute('aria-expanded', 'false');
 }
 
 function renderCart() {
@@ -371,6 +377,7 @@ function renderCart() {
 
   cartCount.textContent = String(totalItems);
   cartTotal.textContent = formatCurrency(totalValue);
+  cartToggle?.setAttribute('aria-label', totalItems ? `Abrir carrinho com ${totalItems} ${totalItems === 1 ? 'item' : 'itens'}` : 'Abrir carrinho vazio');
 
   if (!items.length) {
     cartEmpty.style.display = 'block';
@@ -422,6 +429,19 @@ function addToCart(product) {
   showToast(`${normalizedProduct.name} adicionado ao carrinho.`);
 }
 
+function checkoutCart() {
+  const items = getCartItems();
+  if (!items.length) {
+    showToast('Adicione pelo menos um produto antes de finalizar.');
+    return;
+  }
+
+  const total = items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+  const lines = items.map(item => `- ${item.name} (${item.quantity}x)`).join('\n');
+  const message = `Ol\u00e1! Gostaria de finalizar este pedido na helpPatas petshop:\n${lines}\nTotal estimado: ${formatCurrency(total)}`;
+  window.open(`https://wa.me/5517991190513?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+}
+
 function setupCartInteractions() {
   if (cartToggle) {
     cartToggle.addEventListener('click', openCart);
@@ -434,6 +454,25 @@ function setupCartInteractions() {
   if (cartOverlay) {
     cartOverlay.addEventListener('click', closeCart);
   }
+
+  if (clearCartButton) {
+    clearCartButton.addEventListener('click', () => {
+      saveCartItems([]);
+      renderCart();
+      showToast('Carrinho limpo.');
+    });
+  }
+
+  if (checkoutButton) {
+    checkoutButton.addEventListener('click', checkoutCart);
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && cartDrawer?.classList.contains('open')) {
+      closeCart();
+      cartToggle?.focus();
+    }
+  });
 
   if (cartItemsList) {
     cartItemsList.addEventListener('click', (event) => {
@@ -729,6 +768,9 @@ if (serviceSelect) {
 }
 
 if (dateInput) {
+  const today = new Date();
+  const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  dateInput.min = localToday;
   dateInput.addEventListener('input', updateSummary);
 }
 
@@ -763,9 +805,15 @@ if (bookingForm) {
       if(error.status===401) setTimeout(()=>{location.href='login.html';},1600);
       return;
     } finally {button.disabled=false;}
+    const confirmedDate = new Date(`${date}T00:00:00`).toLocaleDateString('pt-BR', {day:'2-digit', month:'long'});
     bookingForm.reset();
     const bookingPetPreview=document.getElementById('bookingPetPreview');if(bookingPetPreview){bookingPetPreview.hidden=true;bookingPetPreview.innerHTML='';}
     updateSummary();
+    if (bookingSuccess && bookingSuccessText) {
+      bookingSuccessText.textContent = `${service} para ${petName} foi solicitado para ${confirmedDate}, às ${time}. A equipe vai confirmar os detalhes em breve.`;
+      bookingSuccess.hidden = false;
+      bookingSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     showToast('Agendamento registrado! Aguardando confirmação da equipe.');
   });
 }
@@ -1110,8 +1158,8 @@ function getAssistantReply(message) {
   if (/telefone|contato|ligar|whatsapp/.test(query)) {
     const prefersWhatsApp = /whatsapp/.test(query) && !/telefone|ligar/.test(query);
     return {
-      text: 'Você pode ligar para (11) 4000-2024 ou falar pelo WhatsApp (11) 99123-4567.',
-      href: prefersWhatsApp ? 'https://wa.me/5511991234567' : 'tel:+551140002024'
+      text: 'Você pode ligar para (11) 4000-2024 ou falar pelo WhatsApp (17) 99119-0513.',
+      href: prefersWhatsApp ? 'https://wa.me/5517991190513' : 'tel:+551140002024'
     };
   }
 
