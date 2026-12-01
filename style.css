@@ -320,22 +320,32 @@ section { padding: 90px 0; }
 .services-grid, .shop-grid, .testimonials-grid, .blog-grid { display: grid; gap: 24px; }
 .services-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .service-card { background: rgba(255,255,255,.92); border: 1px solid rgba(53,20,155,.08); border-radius: 22px; padding: 26px 22px; box-shadow: 0 12px 24px rgba(30,30,30,.08); }
-.service-icon { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, #f0eaff, #fff1e7); color: var(--purple); margin-bottom: 18px; position: relative; overflow: hidden; }
+.service-icon { width: 112px; height: 112px; border-radius: 32px; display: grid; place-items: center; background: linear-gradient(145deg, #f0eaff, #fff1e7); color: var(--purple); margin-bottom: 22px; position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.72), 0 12px 24px rgba(56,32,143,.08); }
+.service-icon::before { content: "✦"; position: absolute; inset: 17px; z-index: 1; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.85); border-radius: 27px; background: rgba(255,255,255,.58); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 8px 18px rgba(56,32,143,.08); color: currentColor; font-family: Georgia, serif; font-size: 48px; line-height: 1; transition: transform 260ms cubic-bezier(.22,1,.36,1), background-color 260ms ease; }
 .service-icon::after { content: ""; position: absolute; width: 54px; height: 54px; right: -28px; bottom: -30px; border-radius: 50%; background: rgba(255,102,0,.13); }
-.service-icon svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; position: relative; z-index: 1; overflow: visible; }
+.service-icon svg { display: none; }
 .service-icon svg .icon-accent,
 .service-icon svg .illustration-accent { stroke: var(--orange); fill: var(--orange); }
 .service-icon svg .illustration-soft { fill: currentColor; fill-opacity: .13; stroke: none; }
+.service-card:nth-child(1) .service-icon::before { content: "✂"; }
 .service-card:nth-child(2) .service-icon { color: #5a3fb6; background: linear-gradient(145deg, #eee9ff, #e8f5ff); }
+.service-card:nth-child(2) .service-icon::before { content: "♡"; }
 .service-card:nth-child(3) .service-icon { color: #4056aa; background: linear-gradient(145deg, #e8f0ff, #fff1e5); }
+.service-card:nth-child(3) .service-icon::before { content: "✚"; }
 .service-card:nth-child(4) .service-icon { color: #6a4a99; background: linear-gradient(145deg, #f0e9ff, #e9f7f0); }
+.service-card:nth-child(4) .service-icon::before { content: "⌂"; }
 .service-card:nth-child(5) .service-icon { color: #2d8a72; background: linear-gradient(145deg, #e6faf1, #fff3e5); }
+.service-card:nth-child(5) .service-icon::before { content: "♥"; }
 .service-card:nth-child(6) .service-icon { color: #3e6db0; background: linear-gradient(145deg, #e7f2ff, #fff0e8); }
+.service-card:nth-child(6) .service-icon::before { content: "✚"; }
 .service-card h3 { margin: 0 0 10px; }
 .service-card p { margin: 0 0 18px; color: rgba(51,51,51,.75); line-height: 1.6; }
 .pill { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(53,20,155,.08); background: rgba(53,20,155,.03); color: var(--purple); font-size: .84rem; font-weight: 700; }
 .service-card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--purple); font-weight: 800; text-decoration: none; }
 .service-card-link:hover { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover .service-icon::before { transform: rotate(-5deg) scale(1.07); background: rgba(255,255,255,.78); }
+}
 .grooming { background: linear-gradient(180deg, rgba(53,20,155,.03), rgba(255,102,0,.02)); }
 .grooming-grid, .about-grid, .booking-grid, .contact-grid, .dashboard-grid, .footer-grid { display: grid; gap: 28px; }
 .grooming-grid { grid-template-columns: 1.08fr 1fr; align-items: stretch; gap: 34px; }
