@@ -13,6 +13,25 @@
 
 [hidden] { display: none !important; }
 
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--purple-dark);
+  box-shadow: 0 12px 28px rgba(35, 25, 70, 0.18);
+  font-weight: 800;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
