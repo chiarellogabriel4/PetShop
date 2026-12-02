@@ -487,15 +487,28 @@ body {
   animation: product-art-float 5.8s ease-in-out infinite;
   will-change: transform;
   overflow: hidden;
-  background: none;
+  background: linear-gradient(135deg, #fff8f2 0%, #f3efff 100%);
   border-radius: 0;
+}
+#productGrid .product-art-frame::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background-image: var(--product-art-image, url('assets/store-products-v2.png'));
+  background-repeat: no-repeat;
+  background-size: var(--product-art-size, 400% 200%);
+  background-position: var(--product-art-position);
+  filter: blur(22px) saturate(1.08);
+  opacity: 0.42;
+  transform: scale(1.12);
 }
 #productGrid .product-art-frame::before {
   content: '';
   position: absolute;
   top: 0;
   left: 50%;
-  z-index: 0;
+  z-index: 1;
   width: auto;
   height: 100%;
   aspect-ratio: 1;
@@ -551,6 +564,9 @@ body {
 #productGrid .product-art-frame::before {
   background-image: var(--product-art-image, url('assets/store-products-v2.png'));
   background-size: var(--product-art-size, 400% 200%);
+}
+#productGrid .product-image::after {
+  display: none;
 }
 @keyframes product-art-float {
   0%, 100% { transform: translate3d(0, 0, 0); }
