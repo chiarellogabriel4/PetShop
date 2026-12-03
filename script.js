@@ -618,7 +618,6 @@ function setupHeroCarousel() {
 
   const restart = () => {
     window.clearInterval(timer);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     timer = window.setInterval(() => showSlide(current + 1), 6500);
   };
 
@@ -1036,8 +1035,7 @@ if (menuToggle && nav) {
     nav.classList.toggle('is-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-    menuToggle.textContent = open ? '×' : '☰';
-    menuToggle.textContent = open ? '×' : '☰';
+    menuToggle.textContent = open ? 'Ã—' : 'â˜°';
   };
   setMenuOpen(false);
   menuToggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('is-open')));
